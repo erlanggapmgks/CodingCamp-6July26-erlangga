@@ -41,20 +41,22 @@
       </header>
 
       <main class="dashboard">
+        <!-- Summary Cards -->
         <section class="summary-grid" aria-label="Expense summary">
           <article class="summary-card summary-card--primary">
-            <p>Total Spending</p>
+            <p>Total Balance</p>
             <h2 id="total-spending">Rp0</h2>
             <span id="transaction-count">0 transactions</span>
           </article>
 
           <article class="summary-card">
             <p>Spending Limit</p>
-            <h2 id="limit-display">Rp0</h2>
+            <h2 id="limit-display">Not set</h2>
             <span id="limit-status">Set a limit to track your budget</span>
           </article>
         </section>
 
+        <!-- Budget Progress -->
         <section class="budget-progress-card" aria-labelledby="budget-progress-title">
           <div class="section-heading section-heading--compact">
             <div>
@@ -100,6 +102,45 @@
           </div>
         </section>
 
+        <!-- Monthly Summary View -->
+        <section class="panel monthly-panel" aria-labelledby="monthly-summary-title">
+          <div class="section-heading section-heading--compact">
+            <div>
+              <p class="eyebrow">Monthly view</p>
+              <h2 id="monthly-summary-title">Monthly Summary</h2>
+            </div>
+            <div class="month-nav" aria-label="Navigate months">
+              <button class="icon-button icon-button--sm" id="prev-month" type="button" aria-label="Previous month">‹</button>
+              <span id="month-label" class="month-label"></span>
+              <button class="icon-button icon-button--sm" id="next-month" type="button" aria-label="Next month">›</button>
+            </div>
+          </div>
+
+          <div id="monthly-summary-content">
+            <div class="monthly-stats" id="monthly-stats">
+              <div class="monthly-stat">
+                <span class="monthly-stat-label">Total spent</span>
+                <strong class="monthly-stat-value" id="monthly-total">Rp0</strong>
+              </div>
+              <div class="monthly-stat">
+                <span class="monthly-stat-label">Transactions</span>
+                <strong class="monthly-stat-value" id="monthly-count">0</strong>
+              </div>
+              <div class="monthly-stat">
+                <span class="monthly-stat-label">Top category</span>
+                <strong class="monthly-stat-value" id="monthly-top-cat">—</strong>
+              </div>
+            </div>
+
+            <div class="monthly-breakdown" id="monthly-breakdown"></div>
+
+            <div class="empty-state empty-state--sm is-hidden" id="monthly-empty">
+              <p>No transactions for this month.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Form + Chart -->
         <div class="content-grid">
           <section class="panel" aria-labelledby="add-transaction-title">
             <div class="section-heading">
@@ -151,10 +192,44 @@
                 <small class="error-message" id="category-error"></small>
               </div>
 
+              <!-- Custom category input (hidden by default) -->
+              <div class="form-field" id="custom-category-field" hidden>
+                <label for="custom-category-input">Custom category name</label>
+                <input
+                  id="custom-category-input"
+                  name="customCategory"
+                  type="text"
+                  maxlength="30"
+                  placeholder="Example: Health"
+                  autocomplete="off"
+                />
+                <small class="error-message" id="custom-category-error"></small>
+              </div>
+
               <button class="button button--primary button--full" type="submit">
                 Add expense
               </button>
             </form>
+
+            <!-- Manage custom categories -->
+            <div class="custom-categories-section">
+              <button class="text-button" id="toggle-manage-categories" type="button">
+                + Manage custom categories
+              </button>
+              <div id="manage-categories-panel" hidden>
+                <div class="manage-categories-form">
+                  <input
+                    id="new-category-name"
+                    type="text"
+                    maxlength="30"
+                    placeholder="New category name"
+                    autocomplete="off"
+                  />
+                  <button class="button button--primary" id="add-category-button" type="button">Add</button>
+                </div>
+                <div class="custom-category-list" id="custom-category-list" aria-live="polite"></div>
+              </div>
+            </div>
           </section>
 
           <section class="panel chart-panel" aria-labelledby="spending-chart-title">
@@ -174,6 +249,7 @@
           </section>
         </div>
 
+        <!-- Transaction List -->
         <section class="panel transactions-panel" aria-labelledby="transactions-title">
           <div class="section-heading transactions-heading">
             <div>
